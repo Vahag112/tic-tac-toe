@@ -3,7 +3,6 @@ import React, { Component } from 'react';
 export default class Game extends Component {
     constructor() {
         super();
-
         this.state = {
             square: new Array(9).fill(null),
             count: 0,
@@ -13,19 +12,13 @@ export default class Game extends Component {
     }
 
     winnerList = [
-        [0, 1, 2],
-        [3, 4, 5],
-        [6, 7, 8],
-        [0, 3, 6],
-        [1, 4, 7],
-        [2, 5, 8],
-        [0, 4, 8],
-        [2, 4, 6]
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
     ];
 
     clickBlocks = (event) => {
         const data = Number(event.currentTarget.dataset.index);
-
         if (this.state.square[data] !== null) return;
 
         const currentSquare = [...this.state.square];
@@ -42,48 +35,27 @@ export default class Game extends Component {
 
     winnerLogic = () => {
         const { square, count } = this.state;
-
         const lastPlayer = count % 2 === 0 ? "O" : "X";
 
         for (let line of this.winnerList) {
             const [a, b, c] = line;
-
-            if (
-                square[a] === lastPlayer &&
-                square[b] === lastPlayer &&
-                square[c] === lastPlayer
-            ) {
+            if (square[a] === lastPlayer && square[b] === lastPlayer && square[c] === lastPlayer) {
                 this.setState(prevState => ({
-                    scoreX:
-                        lastPlayer === "X"
-                            ? prevState.scoreX + 1
-                            : prevState.scoreX,
-                    scoreO:
-                        lastPlayer === "O"
-                            ? prevState.scoreO + 1
-                            : prevState.scoreO
+                    scoreX: lastPlayer === "X" ? prevState.scoreX + 1 : prevState.scoreX,
+                    scoreO: lastPlayer === "O" ? prevState.scoreO + 1 : prevState.scoreO
                 }));
 
                 setTimeout(() => {
-                    this.setState({
-                        square: new Array(9).fill(null),
-                        count: 0
-                    });
+                    this.setState({ square: new Array(9).fill(null), count: 0 });
                 }, 500);
-
                 return;
             }
         }
 
-        // Draw
         if (count === 9) {
             setTimeout(() => {
-                alert("Draw!");
-
-                this.setState({
-                    square: new Array(9).fill(null),
-                    count: 0
-                });
+                alert("draw!");
+                this.setState({ square: new Array(9).fill(null), count: 0 });
             }, 300);
         }
     };
@@ -99,13 +71,7 @@ export default class Game extends Component {
                             key={index}
                             data-index={index}
                             onClick={this.clickBlocks}
-                            className={`detal ${
-                                elem === "X"
-                                    ? "x"
-                                    : elem === "O"
-                                    ? "o"
-                                    : ""
-                            }`}
+                            className={`detal ${elem === "X" ? "x" : elem === "O" ? "o" : ""}`}
                         >
                             <p>{elem}</p>
                         </div>
